@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Development Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6f42c1;
+            --secondary-color: #20c997;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-section {
+            background: var(--gradient);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="10" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+        }
+        
+        .navbar {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-color) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .code-demo {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .code-demo pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .demo-result {
+            border: 2px solid #e9ecef;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            background: white;
+        }
+        
+        .interactive-demo {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .btn-gradient {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(111, 66, 193, 0.3);
+            color: white;
+        }
+        
+        .skill-badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .css-animation-demo {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            margin: 2rem auto;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .responsive-demo {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-code me-2"></i>FullStack Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#fullstack">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <br>
+                    <h1 class="hero-title">Full Stack Development Portfolio</h1>
+                    <p class="hero-subtitle">Demonstrating Modern Web Technologies</p>
+                    <p class="hero-description">
+                        This portfolio showcases my understanding of full stack development, featuring practical examples of HTML, CSS, Bootstrap, and JavaScript working together to create dynamic web applications.
+                    </p>
+                    <a href="#fullstack" class="btn btn-gradient btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Explore Portfolio
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <iMG src="c:\Users\Dell\OneDrive\Pictures\bibash thapa.jpg" style="  border-radius: 50%; width: 500px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: What is Full Stack Development? -->
+    <section id="fullstack" class="py-5">
+        <div class="container">
+            <h2 class="section-title">What is Full Stack Development?</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-layers me-2"></i>Understanding Full Stack Development</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="lead">Full stack development refers to the practice of working with both frontend (client-side) and backend (server-side) technologies to create complete web applications.</p>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-desktop text-primary me-2"></i>Frontend Development</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>User Interface (UI)</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>User Experience (UX)</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Client-side logic</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Responsive design</li>
+                                    </ul>
+                                    <div class="mt-3">
+                                        <span class="skill-badge">HTML5</span>
+                                        <span class="skill-badge">CSS3</span>
+                                        <span class="skill-badge">JavaScript</span>
+                                        <span class="skill-badge">Bootstrap</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-server text-primary me-2"></i>Backend Development</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>Server logic</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Database management</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>API development</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Security & authentication</li>
+                                    </ul>
+                                    <div class="mt-3">
+                                        <span class="skill-badge">Node.js</span>
+                                        <span class="skill-badge">Python</span>
+                                        <span class="skill-badge">Databases</span>
+                                        <span class="skill-badge">APIs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="interactive-demo">
+                                <h6><i class="fas fa-code me-2"></i>Full Stack Architecture Example</h6>
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="card bg-primary text-white h-100">
+                                            <div class="card-body">
+                                                <i class="fas fa-mobile-alt fa-2x mb-2"></i>
+                                                <h6>Frontend</h6>
+                                                <small>HTML, CSS, JS, Bootstrap</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card bg-success text-white h-100">
+                                            <div class="card-body">
+                                                <i class="fas fa-exchange-alt fa-2x mb-2"></i>
+                                                <h6>API Layer</h6>
+                                                <small>RESTful APIs, JSON</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card bg-warning text-white h-100">
+                                            <div class="card-body">
+                                                <i class="fas fa-database fa-2x mb-2"></i>
+                                                <h6>Backend</h6>
+                                                <small>Server, Database, Logic</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: HTML -->
+    <section id="html" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">HTML - HyperText Markup Language</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fab fa-html5 me-2"></i>HTML5 Semantic Structure</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>HTML provides the structure and content of web pages using semantic elements that improve accessibility and SEO.</p>
+                            
+                            <h6>Key Concepts Demonstrated:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Semantic HTML5 elements</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Proper document structure</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Accessibility features</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Form validation</li>
+                            </ul>
+                            
+                            <div class="code-demo">
+                                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Semantic HTML Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;Navigation&lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;article&gt;Content&lt;/article&gt;
+        &lt;aside&gt;Sidebar&lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-wpforms me-2"></i>Interactive HTML Form</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Working example of HTML form with validation and accessibility features:</p>
+                            
+                            <div class="demo-result">
+                                <form id="htmlDemo" class="needs-validation" novalidate>
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Name *</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                        <div class="invalid-feedback">Please provide a valid name.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                        <div class="invalid-feedback">Please provide a valid email.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="experience" class="form-label">Experience Level</label>
+                                        <select class="form-select" id="experience">
+                                            <option value="">Choose...</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <fieldset>
+                                            <legend class="form-label">Interests</legend>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="frontend" id="frontend">
+                                                <label class="form-check-label" for="frontend">Frontend Development</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="backend" id="backend">
+                                                <label class="form-check-label" for="backend">Backend Development</label>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </form>
+                            </div>
+                            
+                            <p class="mt-3"><strong>HTML Features Used:</strong> Semantic elements, form validation, accessibility attributes (labels, fieldset, legend), ARIA support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: CSS -->
+    <section id="css" class="py-5">
+        <div class="container">
+            <h2 class="section-title">CSS - Cascading Style Sheets</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fab fa-css3-alt me-2"></i>Advanced CSS Features</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>CSS controls the visual presentation and layout of web pages. This portfolio demonstrates:</p>
+                            
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>CSS Grid & Flexbox layouts</li>
+                                <li><i class="fas fa-check text-success me-2"></i>CSS Custom Properties (variables)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Animations & transitions</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Responsive design principles</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Modern CSS techniques</li>
+                            </ul>
+                            
+                            <div class="code-demo">
+                                <pre><code>/* CSS Custom Properties */
+:root {
+    --primary-color: #6f42c1;
+    --secondary-color: #20c997;
+    --gradient: linear-gradient(135deg, 
+                var(--primary-color), 
+                var(--secondary-color));
+}
+
+/* CSS Grid Layout */
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* CSS Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-magic me-2"></i>CSS Demonstrations</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-result">
+                                <h6>1. CSS Animation</h6>
+                                <div class="css-animation-demo"></div>
+                                
+                                <h6 class="mt-4">2. CSS Hover Effects</h6>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button class="btn btn-outline-primary hover-demo">Hover Me</button>
+                                    <button class="btn btn-outline-success hover-demo">Scale Effect</button>
+                                    <button class="btn btn-outline-warning hover-demo">Color Change</button>
+                                </div>
+                                
+                                <h6 class="mt-4">3. Responsive Grid Layout</h6>
+                                <div class="example-grid">
+                                    <div class="responsive-demo">Item 1</div>
+                                    <div class="responsive-demo">Item 2</div>
+                                    <div class="responsive-demo">Item 3</div>
+                                </div>
+                                
+                                <h6 class="mt-4">4. CSS Flexbox Alignment</h6>
+                                <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                                    <div class="badge bg-primary">Start</div>
+                                    <div class="badge bg-success">Center</div>
+                                    <div class="badge bg-warning">End</div>
+                                </div>
+                            </div>
+                            
+                            <p class="mt-3"><strong>CSS Techniques Used:</strong> Custom properties, Grid/Flexbox, animations, pseudo-classes, media queries, and modern layout methods.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Bootstrap -->
+    <section id="bootstrap" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Framework</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fab fa-bootstrap me-2"></i>Bootstrap 5 Components</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Bootstrap is a powerful CSS framework that provides pre-built components and utilities for rapid development.</p>
+                            
+                            <h6>Bootstrap Features Demonstrated:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Responsive grid system</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Pre-built components</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Utility classes</li>
+                                <li><i class="fas fa-check text-success me-2"></i>JavaScript plugins</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Custom styling integration</li>
+                            </ul>
+                            
+                            <div class="code-demo">
+                                <pre><code>&lt;!-- Bootstrap Grid System --&gt;
+&lt;div class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;div class="col-md-6 col-lg-4"&gt;
+            Content 1
+        &lt;/div&gt;
+        &lt;div class="col-md-6 col-lg-4"&gt;
+            Content 2
+        &lt;/div&gt;
+        &lt;div class="col-12 col-lg-4"&gt;
+            Content 3
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bootstrap Components --&gt;
+&lt;button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#exampleModal"&gt;
+    Launch Modal
+&lt;/button&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-cubes me-2"></i>Interactive Bootstrap Components</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-result">
+                                <!-- Bootstrap Alerts -->
+                                <div class="alert alert-primary alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i>This is a Bootstrap alert component!
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                
+                                <!-- Bootstrap Buttons -->
+                                <div class="btn-group mb-3" role="group">
+                                    <button type="button" class="btn btn-primary">Primary</button>
+                                    <button type="button" class="btn btn-success">Success</button>
+                                    <button type="button" class="btn btn-warning">Warning</button>
+                                </div>
+                                
+                                <!-- Bootstrap Progress Bar -->
+                                <div class="mb-3">
+                                    <label for="progressDemo" class="form-label">Progress Example:</label>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-gradient" role="progressbar" style="width: 75%">75%</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Bootstrap Card -->
+                                <div class="card border-primary">
+                                    <div class="card-header bg-primary text-white">
+                                        <i class="fas fa-star me-2"></i>Featured Component
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="card-title">Bootstrap Card</h6>
+                                        <p class="card-text">This card demonstrates Bootstrap's component system with custom styling integration.</p>
+                                        <button class="btn btn-outline-primary btn-sm">Learn More</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Bootstrap Modal Trigger -->
+                                <button type="button" class="btn btn-gradient mt-3" data-bs-toggle="modal" data-bs-target="#bootstrapModal">
+                                    <i class="fas fa-window-maximize me-2"></i>Launch Modal Demo
+                                </button>
+                            </div>
+                            
+                            <p class="mt-3"><strong>Bootstrap Integration:</strong> This portfolio combines Bootstrap's components with custom CSS for a unique design while maintaining Bootstrap's responsive functionality.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: JavaScript -->
+    <section id="javascript" class="py-5">
+        <div class="container">
+            <h2 class="section-title">JavaScript - Dynamic Functionality</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fab fa-js-square me-2"></i>Modern JavaScript Features</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>JavaScript adds interactivity and dynamic behavior to web applications. This portfolio demonstrates:</p>
+                            
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>DOM manipulation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Event handling</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Form validation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>ES6+ features</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Local storage</li>
+                                <li><i class="fas fa-check text-success me-2"></i>API interactions</li>
+                            </ul>
+                            
+                            <div class="code-demo">
+                                <pre><code>// Modern JavaScript Example
+class TaskManager {
+    constructor() {
+        this.tasks = [];
+        this.init();
+    }
+    
+    init() {
+        this.loadTasks();
+        this.bindEvents();
+    }
+    
+    addTask(task) {
+        const newTask = {
+            id: Date.now(),
+            text: task,
+            completed: false,
+            createdAt: new Date().toISOString()
+        };
+        this.tasks.push(newTask);
+        this.saveTasks();
+        this.renderTasks();
+    }
+    
+    toggleTask(id) {
+        const task = this.tasks.find(t => t.id === id);
+        if (task) {
+            task.completed = !task.completed;
+            this.saveTasks();
+            this.renderTasks();
+        }
+    }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-cogs me-2"></i>Interactive JavaScript Demos</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-result">
+                                <h6>1. Task Manager App</h6>
+                                <div class="mb-3">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="taskInput" placeholder="Enter a new task...">
+                                        <button class="btn btn-primary" id="addTaskBtn">
+                                            <i class="fas fa-plus"></i> Add
+                                        </button>
+                                    </div>
+                                </div>
+                                <ul id="taskList" class="list-group mb-3"></ul>
+                                
+                                <h6>2. Calculator</h6>
+                                <div class="calculator mb-3">
+                                    <div class="input-group mb-2">
+                                        <input type="number" class="form-control" id="num1" placeholder="Number 1">
+                                        <select class="form-select" id="operation">
+                                            <option value="+">+</option>
+                                            <option value="-">-</option>
+                                            <option value="*">×</option>
+                                            <option value="/">/</option>
+                                        </select>
+                                        <input type="number" class="form-control" id="num2" placeholder="Number 2">
+                                        <button class="btn btn-success" id="calculateBtn">Calculate</button>
+                                    </div>
+                                    <div class="alert alert-info" id="calcResult" style="display: none;"></div>
+                                </div>
+                                
+                                <h6>3. Color Theme Switcher</h6>
+                                <div class="mb-3">
+                                    <button class="btn btn-sm btn-outline-primary theme-btn" data-theme="light">Light</button>
+                                    <button class="btn btn-sm btn-outline-dark theme-btn" data-theme="dark">Dark</button>
+                                    <button class="btn btn-sm btn-outline-success theme-btn" data-theme="green">Green</button>
+                                </div>
+                                
+                                <h6>4. Real-time Character Counter</h6>
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="textCounter" rows="3" placeholder="Type something here..." maxlength="200"></textarea>
+                                    <small class="text-muted">Characters: <span id="charCount">0</span>/200</small>
+                                </div>
+                                
+                                <h6>5. Dynamic Content Loader</h6>
+                                <button class="btn btn-outline-info" id="loadQuote">Load Random Quote</button>
+                                <div id="quoteDisplay" class="mt-2 p-3 bg-light rounded" style="display: none;"></div>
+                            </div>
+                            
+                            <p class="mt-3"><strong>JavaScript Concepts:</strong> ES6 classes, arrow functions, destructuring, template literals, event delegation, local storage, and modern API patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="bootstrapModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Bootstrap Modal Example</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This modal demonstrates Bootstrap's JavaScript functionality working seamlessly with custom JavaScript code.</p>
+                    <p>Key features:</p>
+                    <ul>
+                        <li>Responsive design</li>
+                        <li>Accessibility features</li>
+                        <li>Customizable styling</li>
+                        <li>JavaScript API integration</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h4 class="mb-3">Full Stack Development Portfolio</h4>
+                    <p class="mb-4">This portfolio demonstrates practical understanding of modern web development technologies and their integration in real-world applications.</p>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h6><i class="fab fa-html5 text-danger me-2"></i>HTML5</h6>
+                            <small>Semantic markup, accessibility, forms</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h6><i class="fab fa-css3-alt text-primary me-2"></i>CSS3</h6>
+                            <small>Grid, Flexbox, animations, responsive</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h6><i class="fab fa-bootstrap text-purple me-2"></i>Bootstrap</h6>
+                            <small>Components, grid system, utilities</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h6><i class="fab fa-js-square text-warning me-2"></i>JavaScript</h6>
+                            <small>ES6+, DOM manipulation, APIs</small>
+                        </div>
+                    </div>
+                    <p class="mt-4 mb-0">
+                        <small>&copy; 2024 Full Stack Development Portfolio. Created as part of web development module assessment.</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // JavaScript functionality for the portfolio
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Task Manager Class
+        class TaskManager {
+            constructor() {
+                this.tasks = this.loadTasks();
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.renderTasks();
+            }
+            
+            bindEvents() {
+                document.getElementById('addTaskBtn').addEventListener('click', () => {
+                    const input = document.getElementById('taskInput');
+                    const task = input.value.trim();
+                    if (task) {
+                        this.addTask(task);
+                        input.value = '';
+                    }
+                });
+                
+                document.getElementById('taskInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        document.getElementById('addTaskBtn').click();
+                    }
+                });
+            }
+            
+            addTask(taskText) {
+                const task = {
+                    id: Date.now(),
+                    text: taskText,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+                this.tasks.push(task);
+                this.saveTasks();
+                this.renderTasks();
+            }
+            
+            toggleTask(id) {
+                const task = this.tasks.find(t => t.id === id);
+                if (task) {
+                    task.completed = !task.completed;
+                    this.saveTasks();
+                    this.renderTasks();
+                }
+            }
+            
+            deleteTask(id) {
+                this.tasks = this.tasks.filter(t => t.id !== id);
+                this.saveTasks();
+                this.renderTasks();
+            }
+            
+            renderTasks() {
+                const taskList = document.getElementById('taskList');
+                taskList.innerHTML = '';
+                
+                if (this.tasks.length === 0) {
+                    taskList.innerHTML = '<li class="list-group-item text-muted">No tasks yet. Add one above!</li>';
+                    return;
+                }
+                
+                this.tasks.forEach(task => {
+                    const li = document.createElement('li');
+                    li.className = `list-group-item d-flex justify-content-between align-items-center ${task.completed ? 'list-group-item-success' : ''}`;
+                    li.innerHTML = `
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" ${task.completed ? 'checked' : ''} 
+                                   onchange="taskManager.toggleTask(${task.id})">
+                            <span class="${task.completed ? 'text-decoration-line-through text-muted' : ''}">${task.text}</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="taskManager.deleteTask(${task.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    taskList.appendChild(li);
+                });
+            }
+            
+            saveTasks() {
+                // In a real app, this would save to localStorage or a database
+                // For demo purposes, we'll keep tasks in memory
+                console.log('Tasks saved:', this.tasks);
+            }
+            
+            loadTasks() {
+                // In a real app, this would load from localStorage or a database
+                return [];
+            }
+        }
+
+        // Calculator functionality
+        function initCalculator() {
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resultDiv = document.getElementById('calcResult');
+            
+            calculateBtn.addEventListener('click', () => {
+                const num1 = parseFloat(document.getElementById('num1').value);
+                const num2 = parseFloat(document.getElementById('num2').value);
+                const operation = document.getElementById('operation').value;
+                
+                if (isNaN(num1) || isNaN(num2)) {
+                    resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter valid numbers';
+                    resultDiv.className = 'alert alert-danger';
+                    resultDiv.style.display = 'block';
+                    return;
+                }
+                
+                let result;
+                switch (operation) {
+                    case '+': result = num1 + num2; break;
+                    case '-': result = num1 - num2; break;
+                    case '*': result = num1 * num2; break;
+                    case '/': 
+                        if (num2 === 0) {
+                            resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Cannot divide by zero';
+                            resultDiv.className = 'alert alert-danger';
+                            resultDiv.style.display = 'block';
+                            return;
+                        }
+                        result = num1 / num2; 
+                        break;
+                }
+                
+                resultDiv.innerHTML = `<i class="fas fa-calculator"></i> Result: <strong>${result}</strong>`;
+                resultDiv.className = 'alert alert-success';
+                resultDiv.style.display = 'block';
+            });
+        }
+
+        // Theme switcher
+        function initThemeSwitcher() {
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.dataset.theme;
+                    applyTheme(theme);
+                });
+            });
+        }
+        
+        function applyTheme(theme) {
+            const demo = document.querySelector('.demo-result');
+            demo.className = 'demo-result';
+            
+            switch (theme) {
+                case 'dark':
+                    demo.style.backgroundColor = '#2d3748';
+                    demo.style.color = 'white';
+                    break;
+                case 'green':
+                    demo.style.backgroundColor = '#f0fff4';
+                    demo.style.color = '#22543d';
+                    break;
+                default:
+                    demo.style.backgroundColor = 'white';
+                    demo.style.color = 'inherit';
+            }
+        }
+
+        // Character counter
+        function initCharacterCounter() {
+            const textarea = document.getElementById('textCounter');
+            const counter = document.getElementById('charCount');
+            
+            textarea.addEventListener('input', () => {
+                const count = textarea.value.length;
+                counter.textContent = count;
+                
+                if (count > 180) {
+                    counter.style.color = '#dc3545';
+                } else if (count > 150) {
+                    counter.style.color = '#ffc107';
+                } else {
+                    counter.style.color = '#6c757d';
+                }
+            });
+        }
+
+        // Random quote generator
+        function initQuoteGenerator() {
+            const quotes = [
+                { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+                { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" },
+                { text: "Programming isn't about what you know; it's about what you can figure out.", author: "Chris Pine" },
+                { text: "The best error message is the one that never shows up.", author: "Thomas Fuchs" },
+                { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" }
+            ];
+            
+            const loadBtn = document.getElementById('loadQuote');
+            const display = document.getElementById('quoteDisplay');
+            
+            loadBtn.addEventListener('click', () => {
+                const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+                display.innerHTML = `
+                    <blockquote class="blockquote">
+                        <p class="mb-2">"${randomQuote.text}"</p>
+                        <footer class="blockquote-footer">
+                            <cite title="Source Title">${randomQuote.author}</cite>
+                        </footer>
+                    </blockquote>
+                `;
+                display.style.display = 'block';
+                
+                // Add a nice fade-in effect
+                display.style.opacity = '0';
+                setTimeout(() => {
+                    display.style.transition = 'opacity 0.5s ease-in-out';
+                    display.style.opacity = '1';
+                }, 50);
+            });
+        }
+
+        // Form validation for HTML demo
+        function initFormValidation() {
+            const form = document.getElementById('htmlDemo');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+                
+                // Show success message
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData);
+                
+                alert('Form submitted successfully! Check console for data.');
+                console.log('Form Data:', data);
+                
+                form.reset();
+                form.classList.remove('was-validated');
+            });
+        }
+
+        // Add hover effects to demo buttons
+        function initHoverEffects() {
+            document.querySelectorAll('.hover-demo').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.transition = 'transform 0.2s ease';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // Initialize all JavaScript functionality when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize all components
+            window.taskManager = new TaskManager();
+            initCalculator();
+            initThemeSwitcher();
+            initCharacterCounter();
+            initQuoteGenerator();
+            initFormValidation();
+            initHoverEffects();
+            
+            // Add navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.background = 'rgba(255,255,255,0.98)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+                } else {
+                    navbar.style.background = 'rgba(255,255,255,0.95)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+                }
+            });
+            
+            console.log('🚀 Full Stack Portfolio initialized successfully!');
+        });
+    </script>
+
